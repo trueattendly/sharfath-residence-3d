@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sharfath Residence · 3D viewer</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1a1a1a}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .panel{position:fixed;left:12px;top:12px;width:300px;max-height:calc(100% - 24px);overflow:auto;background:rgba(250,248,242,.94);border:1px solid #cfc8b8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.12)}
-.panel h1{font-size:15px;margin:0 0 2px;letter-spacing:.04em}.panel .sub{font-size:11.5px;color:#6f685d;margin-bottom:8px}
+.panel h1{font-size:15px;margin:0 0 2px;letter-spacing:.04em;padding-right:34px}.panel .sub{font-size:11.5px;color:#6f685d;margin-bottom:8px}
 .panel h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6f685d;margin:12px 0 5px}
 .seg{display:flex;flex-wrap:wrap;gap:4px}.seg button,#jumps button,.pad button{font:inherit;font-size:12.5px;border:1px solid #cfc8b8;background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;color:#1a1a1a}
 .seg button.on{background:#1a1a1a;color:#fff}#futbtn.on{background:#d65a1e!important;color:#fff!important}
@@ -14,15 +14,18 @@ input[type=range]{width:100%}
 #hud .muted{color:#bbb;font-size:11.5px}
 .pad{position:fixed;right:16px;bottom:16px;display:none;grid-template-columns:repeat(3,48px);gap:6px}
 body[data-mode=walk] .pad{display:grid}.pad button{height:48px;font-size:18px;background:rgba(255,255,255,.85)}
-#toggle{display:none}
-@media (max-width:700px){.panel{width:auto;right:12px;max-height:45vh}.panel.min > :not(#toggle):not(h1){display:none}#toggle{display:block;position:absolute;right:10px;top:10px}}</style></head><body data-mode="orbit">
+#toggle{display:block;position:absolute;right:10px;top:10px;line-height:1}
+.panel.min{width:auto;overflow:hidden}
+.panel.min > :not(#toggle):not(h1){display:none}
+.panel.min h1{margin:0}
+@media (max-width:700px){.panel{width:auto;right:12px;max-height:45vh}.panel.min{right:auto}}</style></head><body data-mode="orbit">
 <canvas id="c"></canvas>
-<div class="panel" id="panel"><button id="toggle" class="seg" onclick="this.parentNode.classList.toggle('min')">☰</button>
+<div class="panel" id="panel"><button id="toggle" class="seg" title="Hide / show sidebar" onclick="var p=this.parentNode;p.classList.toggle('min');this.textContent=p.classList.contains('min')?'☰':'✕'">✕</button>
 <h1>SHARFATH RESIDENCE · 3D</h1><div class="sub">Final plan R-16 (current) · G+1 · 11.66 × 9.92 m on the 8-cent plot · Chelembra, Kondotty</div>
 <h3>Mode</h3><div class="seg" id="modes"><button data-m="orbit" class="on">Orbit</button><button data-m="walk">Walkthrough</button></div>
 <h3>Views</h3><div class="seg"><button data-view="iso">3D</button><button data-view="front">Front</button><button data-view="east">Work area side</button><button data-view="top">Plot (top)</button><button data-view="gfin">Inside GF</button><button data-view="ffin">Inside FF</button></div>
 <h3>Future (Phase 2)</h3><div class="seg"><button id="futbtn" data-view="future" style="border-color:#d65a1e;color:#b3471a">★ Show future plan</button><label class="ck"><input type="checkbox" data-layer="FUTURE">Future rooms (orange ghost)</label></div><div class="sub" style="margin-top:4px">Rear room + side room (sister) on the two terraces: a Phase 2 idea, NOT part of the current plan or the CAD files.</div>
-<h3>Layers</h3><label class="ck"><input type="checkbox" data-layer="GF" checked>Ground floor</label><label class="ck"><input type="checkbox" data-layer="FF" checked>First floor</label><label class="ck"><input type="checkbox" data-layer="ROOF" checked>Roof</label><label class="ck"><input type="checkbox" data-layer="FURN" checked>Furniture</label><label class="ck"><input type="checkbox" data-layer="LABELS">Room names</label><label class="ck"><input type="checkbox" data-layer="WORK" checked>Work area + adupp</label><label class="ck"><input type="checkbox" data-layer="SITE" checked>8-cent plot + boundary</label><label class="ck"><input type="checkbox" data-layer="FINS" checked>WSW fins (recommended)</label><label class="ck"><input type="checkbox" data-layer="CUT">Cutaway (walls cut at 1.30 m)</label><label class="ck"><input type="checkbox" data-layer="SHADOW" checked>Shadows</label>
+<h3>Layers</h3><label class="ck"><input type="checkbox" data-layer="GF" checked>Ground floor</label><label class="ck"><input type="checkbox" data-layer="FF" checked>First floor</label><label class="ck"><input type="checkbox" data-layer="ROOF" checked>Roof</label><label class="ck"><input type="checkbox" data-layer="FURN" checked>Furniture</label><label class="ck"><input type="checkbox" data-layer="LABELS">Room names</label><label class="ck"><input type="checkbox" data-layer="TEXT3D" checked>3D text</label><label class="ck"><input type="checkbox" data-layer="WORK" checked>Work area + adupp</label><label class="ck"><input type="checkbox" data-layer="SITE" checked>8-cent plot + boundary</label><label class="ck"><input type="checkbox" data-layer="FINS" checked>WSW fins (recommended)</label><label class="ck"><input type="checkbox" data-layer="CUT">Cutaway (walls cut at 1.30 m)</label><label class="ck"><input type="checkbox" data-layer="SHADOW" checked>Shadows</label>
 <div class="sub" style="margin-top:4px"><span style="display:inline-block;width:22px;height:6px;background:#d23a0c;vertical-align:middle"></span> orange kerb = your plot boundary (marker only) · green = your plot · grey = neighbours · brown = access strip</div>
 <h3>Sun</h3><div style="display:flex;gap:6px;align-items:center"><select id="date"><option value="6">21 June</option><option value="12">21 December</option></select><button id="play" class="seg">▶</button></div>
 <input type="range" id="hour" min="6" max="18" step="0.1" value="15.5"><div id="suninfo"></div>
@@ -2013,14 +2016,14 @@ if (typeof module !== 'undefined') module.exports = HOUSE3D;
   scene.add(sun); scene.add(sun.target); var CEN = new THREE.Vector3(5.83, 0, 4.96); sun.target.position.copy(CEN);
 
   // ---------- model (rebuilt when the cutaway changes) ----------
-  var H3 = null, vis = { GF: true, FF: true, ROOF: true, SITE: true, FURN: true, FINS: true, WORK: true, LABELS: false, FUTURE: false }, cutOn = false;
+  var H3 = null, vis = { GF: true, FF: true, ROOF: true, SITE: true, FURN: true, FINS: true, WORK: true, LABELS: false, TEXT3D: true, FUTURE: false }, cutOn = false;
   var LBL = { GF: HOUSE3D.labels(THREE, P, G, 'GF', 1500), FF: HOUSE3D.labels(THREE, P, G, 'FF', 1500) }, FLB = HOUSE3D.futureLabels(THREE, P); scene.add(LBL.GF); scene.add(LBL.FF); scene.add(FLB); var SLB = HOUSE3D.siteLabels(THREE, P); scene.add(SLB);
   function applyVis() {
     var g = H3.groups;
     g.GF.visible = vis.GF; g.FF.visible = vis.FF; g.ROOF.visible = vis.ROOF && vis.FF; g.SITE.visible = vis.SITE; g.FINS.visible = vis.FINS;
     g.FURNGF.visible = vis.FURN && vis.GF; g.FURNFF.visible = vis.FURN && vis.FF; g.WORK.visible = vis.WORK;
-    g.TERR.visible = vis.FURN && vis.FF && !vis.FUTURE; SLB.visible = vis.SITE && mode !== 'walk'; g.FUTURE.visible = vis.FUTURE && vis.FF; FLB.visible = vis.FUTURE && vis.FF;
-    LBL.GF.visible = vis.LABELS && vis.GF && !(vis.FF && !cutOn); LBL.FF.visible = vis.LABELS && vis.FF; LBL.FF.children.forEach(function (c) { if (c.userData.terr) c.visible = !vis.FUTURE; });
+    g.TERR.visible = vis.FURN && vis.FF && !vis.FUTURE; SLB.visible = vis.TEXT3D && vis.SITE && mode !== 'walk'; g.FUTURE.visible = vis.FUTURE && vis.FF; FLB.visible = vis.TEXT3D && vis.FUTURE && vis.FF;
+    LBL.GF.visible = vis.TEXT3D && vis.LABELS && vis.GF && !(vis.FF && !cutOn); LBL.FF.visible = vis.TEXT3D && vis.LABELS && vis.FF; LBL.FF.children.forEach(function (c) { if (c.userData.terr) c.visible = !vis.FUTURE; });
     var fb = document.getElementById('futbtn'); if (fb) fb.classList.toggle('on', vis.FUTURE);
   }
   function buildModel() {
